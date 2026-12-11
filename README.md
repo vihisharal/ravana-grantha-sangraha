@@ -1,107 +1,39 @@
-# रावण रचित संपूर्ण ग्रंथ संग्रह – मराठी प्रकल्प (Ravana Grantha Sangraha - Marathi) 📜🌿
+# रावण रचित संपूर्ण ग्रंथ संग्रह – मराठी प्रकल्प (Ravana Grantha Sangraha) 📜🌿
 
-**प्राचीन भारतीय ज्ञान, आयुर्वेद, ज्योतिष, तंत्र आणि स्तोत्र साहित्याचा सोपा व प्रमाणित मराठी अनुवाद**
-
----
-
-## प्रस्तावना (Preface & Mission)
-
-प्राचीन भारतीय परंपरेत **दशग्रीव रावण** हा केवळ एक पौराणिक योद्धा नसून वेद, आयुर्वेद, ज्योतिष, संगीत, व्याकरण आणि तंत्रशास्त्राचा प्रकांड पंडित मानला जातो. पारंपरिक साहित्यात रावणाने रचलेले एकूण **१३ प्रमुख ग्रंथ** प्रसिद्ध आहेत.
-
-या ओपन-सोर्स प्रकल्पाचा उद्देश या सर्व १३ ग्रंथांतील ज्ञान (उपलब्ध मूळ ग्रंथ आणि दुर्मीळ ग्रंथांचे प्रमाणित संदर्भ) आजच्या वाचकांना सहज समजेल अशा **अत्यंत साध्या, सोप्या व स्पष्ट मराठीत** उपलब्ध करून देणे हा आहे.
-
-### प्रकल्पाची महत्त्वाची वैशिष्ट्ये:
-* **संपूर्ण उपलब्ध ग्रंथ (ग्रंथ १ ते ८):** यांचे मूळ संस्कृत श्लोक, सोपा मराठी अर्थ आणि व्यावहारिक उपयोग सविस्तर अध्यायांत दिले जातील.
-* **दुर्मीळ व संकलित ग्रंथ (ग्रंथ ९ ते १३):** ज्या ग्रंथांच्या मूळ प्रती आज अपूर्ण किंवा दुर्मीळ आहेत, त्यांची कोणतीही काल्पनिक भर न घालता उपलब्ध प्राचीन संदर्भांवर आधारित प्रमाणित व संशोधनात्मक प्रकरणे तयार केली जातील.
-* **वैद्यकीय सुरक्षितता:** आयुर्वेदिक ग्रंथांतील औषधी प्रयोग लिहिताना आधुनिक वैद्यकीय सुरक्षितता, अचूक मात्रा आणि तज्ज्ञ वैद्यांचा सल्ला या नियमांचे काटेकोर पालन केले जाईल.
+**दशग्रीव रावण रचित १३ प्राचीन ग्रंथांचे जनसामान्यांना समजणारे ('लोकायुक्त') सोपे मराठी रूपांतर (Auto-Index & Auto-PDF)**
 
 ---
 
-## अनुक्रमणिका (Master Index – १३ ग्रंथ)
+## प्रकल्पाविषयी (About the Project)
 
-### विभाग १: आयुर्वेद आणि वैद्यकशास्त्रावरील ग्रंथ (Medical & Ayurvedic Texts)
-
-#### १. अर्कप्रकाश (Arka Prakasha) – वनस्पती अर्क चिकित्सा शास्त्र
-*(१० शतकांचा/अध्यायांचा प्रसिद्ध आयुर्वेदिक ग्रंथ)*
-1. **[Ravana-01: अर्कप्रकाश परिचय आणि अर्क काढण्याची शास्त्रशुद्ध पद्धत (Distillation Science)](./01-arkaprakasha-parichay-arka-paddhat.md)**
-2. **[Ravana-02: पचनविकार, अजीर्ण आणि उदररोगांवरील औषधी अर्क चिकित्सा](./02-arkaprakasha-pachanvikar-udarrog-chikitsa.md)**
-3. **[Ravana-03: ताप (ज्वर), सर्दी-खोकला आणि श्वसनविकारांवरील अर्क प्रयोग](./03-arkaprakasha-jwar-shwasanvikar-arka.md)**
-4. **[Ravana-04: त्वचाविकार, रक्तशुद्धी आणि सूज कमी करणारे वनस्पती अर्क](./04-arkaprakasha-tvachavikar-raktashuddhi-arka.md)**
-5. **[Ravana-05: स्त्रीरोग, बालरोग आणि रसायन (शक्तीवर्धक) अर्क चिकित्सा](./05-arkaprakasha-strirog-balrog-rasayana-arka.md)**
-
-#### २. कुमारतंत्र (Kumara Tantra) – बालरोग व गर्भिणी चिकित्सा
-6. **[Ravana-06: कुमारतंत्र परिचय आणि नवजात बालकांचे संरक्षण व संस्कार](./06-kumaratantra-parichay-navjat-balak-kalji.md)**
-7. **[Ravana-07: लहान मुलांचे विविध आजार (बालग्रह) – लक्षणे आणि सुरक्षित आयुर्वेदिक उपाय](./07-kumaratantra-balrog-lakshane-upay.md)**
-8. **[Ravana-08: लहान मुलांमधील ज्वर, कृमी (जंत) आणि पचन विकारांची चिकित्सा](./08-kumaratantra-balak-jwar-krimi-pachan.md)**
-
-#### ३. नाडीपरीक्षा (Nadi Pariksha) – नाडी निदान शास्त्र
-9. **[Ravana-09: नाडीपरीक्षा मूलतत्त्वे – वात, पित्त आणि कफ नाडी ओळखण्याची पद्धत](./09-nadipariksha-vat-pitta-kapha-olakh.md)**
-10. **[Ravana-10: नाडीच्या गतीवरून विविध आजारांचे निदान आणि साध्य-असाध्य लक्षणे](./10-nadipariksha-ajar-nidan-lakshane.md)**
+या ओपन-सोर्स GitHub प्रकल्पामध्ये रावणाच्या नावावर प्रसिद्ध असलेल्या **सर्व १३ ग्रंथांसाठी स्वतंत्र फोल्डर्स** तयार केले आहेत. या रिपॉझिटरीमध्ये **GitHub Actions Auto-Builder** सक्रिय असल्याने, कोणत्याही फोल्डरमध्ये नवीन `.md` प्रकरण अपलोड करताच:
+1. त्या ग्रंथाची व मुख्य प्रकल्पाची **अनुक्रमणिका (`README.md`) आपोआप अपडेट** होते.
+2. प्रत्येक प्रकरणाची स्वतंत्र **मराठी PDF फाईल** आणि संपूर्ण ग्रंथाचे **एकत्रित PDF पुस्तक** आपोआप तयार होते.
 
 ---
 
-### विभाग २: ज्योतिष आणि सामुद्रिक शास्त्रावरील ग्रंथ (Astrology & Samudrika Shastra)
+## १३ ग्रंथांची मुख्य अनुक्रमणिका (Master Index)
 
-#### ४. रावण संहिता (Ravana Samhita) – ज्योतिष, वास्तु आणि उपासना महाकोश
-11. **[Ravana-11: रावण संहिता परिचय आणि बारा राशी व नक्षत्रांचे सखोल फलादेश](./11-ravana-samhita-parichay-rashi-nakshatra.md)**
-12. **[Ravana-12: ग्रहशांती, वास्तुदोष निवारण आणि दैनंदिन जीवन सुधारण्याचे शास्त्रीय उपाय](./12-ravana-samhita-grahashanti-vastu-upay.md)**
-13. **[Ravana-13: रावण संहितेतील निवडक आयुर्वेदिक व वनौषधी प्रयोग](./13-ravana-samhita-ayurvedic-vanaushadhi-prayog.md)**
-
-#### ५. अरुण संहिता (Arun Samhita) – जन्मकुंडली व सामुद्रिक शास्त्र
-14. **[Ravana-14: अरुण संहिता – सूर्यसारथी अरुण आणि रावण संवाद (कुंडली व हस्तरेषा ज्ञान)](./14-arun-samhita-kundali-hastaresha-gyan.md)**
-
----
-
-### विभाग ३: स्तोत्र, तंत्र आणि उपासना शास्त्र (Hymns, Tantra & Upasana)
-
-#### ६. शिवतांडव स्तोत्र (Shiva Tandava Stotra) – काव्य आणि अर्थ
-15. **[Ravana-15: शिवतांडव स्तोत्र – संपूर्ण मूळ संस्कृत श्लोक, सोपा मराठी अर्थ आणि काव्यसौंदर्य](./15-shiva-tandava-stotra-marathi-arth.md)**
-
-#### ७. उड्डीशतंत्र (Uddisha Tantra) – वनौषधी व तंत्र प्रयोग
-16. **[Ravana-16: उड्डीशतंत्र – १० पटलांचा परिचय आणि निवडक औषधी वनस्पतींचे प्रयोग](./16-uddisha-tantra-parichay-vanaushadhi-prayog.md)**
-
-#### ८. दशपटलात्मक तंत्र (Dashapatalatmaka Tantra) – उपासना पद्धती
-17. **[Ravana-17: दशपटलात्मक तंत्र – शिवोपासना, मंत्रशास्त्र आणि ध्यान पद्धतींचा गोषवारा](./17-dashapatalatmaka-tantra-shivopasana-goshwara.md)**
+| क्र. | ग्रंथाचे नाव (मराठी व इंग्रजी) | उपलब्ध प्रकरणे | अनुक्रमणिका (Folder) | संपूर्ण ग्रंथ PDF |
+| :--- | :--- | :---: | :--- | :--- |
+| 01 | **अर्कप्रकाश (दशशतकात्मक अर्कप्रकाश)** (Arka Prakasha) | 0 | [01-arkaprakasha/README.md](./01-arkaprakasha/README.md) | [📥 PDF पुस्तक](./pdf/01-arkaprakasha/01-arkaprakasha-sampurna-grantha.pdf) |
+| 02 | **कुमारतंत्र** (Kumara Tantra) | 0 | [02-kumaratantra/README.md](./02-kumaratantra/README.md) | [📥 PDF पुस्तक](./pdf/02-kumaratantra/02-kumaratantra-sampurna-grantha.pdf) |
+| 03 | **नाडीपरीक्षा** (Nadi Pariksha) | 0 | [03-nadipariksha/README.md](./03-nadipariksha/README.md) | [📥 PDF पुस्तक](./pdf/03-nadipariksha/03-nadipariksha-sampurna-grantha.pdf) |
+| 04 | **रावण संहिता** (Ravana Samhita) | 0 | [04-ravana-samhita/README.md](./04-ravana-samhita/README.md) | [📥 PDF पुस्तक](./pdf/04-ravana-samhita/04-ravana-samhita-sampurna-grantha.pdf) |
+| 05 | **अरुण संहिता** (Arun Samhita) | 0 | [05-arun-samhita/README.md](./05-arun-samhita/README.md) | [📥 PDF पुस्तक](./pdf/05-arun-samhita/05-arun-samhita-sampurna-grantha.pdf) |
+| 06 | **शिवतांडव स्तोत्र** (Shiva Tandava Stotra) | 0 | [06-shiva-tandava-stotra/README.md](./06-shiva-tandava-stotra/README.md) | [📥 PDF पुस्तक](./pdf/06-shiva-tandava-stotra/06-shiva-tandava-stotra-sampurna-grantha.pdf) |
+| 07 | **उड्डीशतंत्र** (Uddisha Tantra) | 0 | [07-uddisha-tantra/README.md](./07-uddisha-tantra/README.md) | [📥 PDF पुस्तक](./pdf/07-uddisha-tantra/07-uddisha-tantra-sampurna-grantha.pdf) |
+| 08 | **दशपटलात्मक तंत्र** (Dashapatalatmaka Tantra) | 0 | [08-dashapatalatmaka-tantra/README.md](./08-dashapatalatmaka-tantra/README.md) | [📥 PDF पुस्तक](./pdf/08-dashapatalatmaka-tantra/08-dashapatalatmaka-tantra-sampurna-grantha.pdf) |
+| 09 | **रावण कृत इंद्रजाल** (Ravana Indrajala) | 0 | [09-indrajala/README.md](./09-indrajala/README.md) | [📥 PDF पुस्तक](./pdf/09-indrajala/09-indrajala-sampurna-grantha.pdf) |
+| 10 | **अंकप्रकाश** (Anka Prakasha) | 0 | [10-ankaprakasha/README.md](./10-ankaprakasha/README.md) | [📥 PDF पुस्तक](./pdf/10-ankaprakasha/10-ankaprakasha-sampurna-grantha.pdf) |
+| 11 | **प्राकृत कामधेनु** (Prakrit Kamadhenu) | 0 | [11-prakrit-kamadhenu/README.md](./11-prakrit-kamadhenu/README.md) | [📥 PDF पुस्तक](./pdf/11-prakrit-kamadhenu/11-prakrit-kamadhenu-sampurna-grantha.pdf) |
+| 12 | **प्राकृत लंकेश्वर** (Prakrit Lankeshwar) | 0 | [12-prakrit-lankeshwar/README.md](./12-prakrit-lankeshwar/README.md) | [📥 PDF पुस्तक](./pdf/12-prakrit-lankeshwar/12-prakrit-lankeshwar-sampurna-grantha.pdf) |
+| 13 | **रावणीयम् / ऋग्वेद भाष्य** (Ravaniyam & Rigveda Bhashya) | 0 | [13-ravaniyam-rigveda-bhashya/README.md](./13-ravaniyam-rigveda-bhashya/README.md) | [📥 PDF पुस्तक](./pdf/13-ravaniyam-rigveda-bhashya/13-ravaniyam-rigveda-bhashya-sampurna-grantha.pdf) |
 
 ---
 
-### विभाग ४: दुर्मीळ व संकलित ग्रंथ (Rare & Referenced Treatises – ग्रंथ ९ ते १३)
+## परवाना आणि वैद्यकीय सूचना (License & Disclaimer)
 
-#### ९. इंद्रजाल (Indrajala)
-18. **[Ravana-18: रावण कृत इंद्रजाल – प्राचीन अथर्ववेदमूलक विद्या आणि वनस्पती प्रयोगांचा ऐतिहासिक आढावा](./18-ravana-indrajala-atharvaveda-aitihasik-adhava.md)**
-
-#### १०. अंकप्रकाश (Anka Prakasha)
-19. **[Ravana-19: अंकप्रकाश – प्राचीन भारतीय संख्याशास्त्र आणि अंकशास्त्राचे संकलित संदर्भ](./19-ankaprakasha-sankhyashastra-sandarbha.md)**
-
-#### ११. प्राकृत कामधेनु (Prakrit Kamadhenu)
-20. **[Ravana-20: प्राकृत कामधेनु – प्राकृत भाषा व्याकरण आणि भाषिक योगदानाचा अभ्यास](./20-prakrit-kamadhenu-vyakaran-abhyas.md)**
-
-#### १२. प्राकृत लंकेश्वर (Prakrit Lankeshwar)
-21. **[Ravana-21: प्राकृत लंकेश्वर – प्राचीन प्राकृत साहित्यशास्त्र आणि संदर्भ विश्लेषण](./21-prakrit-lankeshwar-sahityashastra-vishleshan.md)**
-
-#### १३. रावणीयम् / ऋग्वेद भाष्य (Ravaniyam / Rigveda Bhashya)
-22. **[Ravana-22: रावणीयम् आणि ऋग्वेद भाष्य – वेदपठण, स्वरशास्त्र आणि प्राचीन टीकेचा शोध](./22-ravaniyam-rigveda-bhashya-swarashastra.md)**
-
----
-
-## प्रकल्प दस्तऐवज (Project Documentation)
-
-* **[संपूर्ण प्रकल्प अनुक्रमणिका (README.md)](./README.md)** (१३ ग्रंथ आणि २२ प्रकरणे)
-* **[लेखन व शैलीचे नियम (AI_RULES_RAVANA.md)](./AI_RULES_RAVANA.md)** *(पुढील टप्प्यात तयार केले जाईल)*
-
----
-
-## परवाना आणि मोफत वापर सूचना (Open-Source License)
-
-हा संपूर्ण प्रकल्प (**रावण रचित संपूर्ण ग्रंथ संग्रह – मराठी प्रकल्प**) **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** या आंतरराष्ट्रीय मुक्त परवान्याअंतर्गत प्रकाशित केला आहे.
-
-* **कोणीही मोफत वापरू शकतो:** जगातील कोणीही व्यक्ती, विद्यार्थी, शिक्षक किंवा संशोधक हे लेख मोफत वाचू, डाउनलोड करू आणि इतरांना शेअर करू शकते.
-* **अट फक्त एकच:** हा मजकूर कोणीही विकू नये किंवा त्यावर स्वतःचा एकतर्फी कॉपीराइट हक्क सांगू नये; इतरांना देतानाही तो मोफतच ठेवावा.
-
----
-
-## महत्त्वाची वैद्यकीय व सामान्य सूचना (Disclaimer)
-
-या प्रकल्पातील आयुर्वेदिक व औषधी माहिती केवळ शैक्षणिक आणि ऐतिहासिक ज्ञानप्रसारासाठी आहे. कोणताही औषधी प्रयोग किंवा उपचार स्वतःवर करण्यापूर्वी नोंदणीकृत डॉक्टर किंवा तज्ज्ञ वैद्यांचा सल्ला घेणे अनिवार्य आहे.
+हा संपूर्ण प्रकल्प **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** परवान्याअंतर्गत सर्वांसाठी विनामूल्य खुला आहे.
 
 *This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.*
