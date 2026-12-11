@@ -11,7 +11,6 @@ Auto-Builder Script for 'रावण रचित संपूर्ण ग्�
 """
 
 import os
-import re
 import markdown
 from weasyprint import HTML
 
@@ -233,7 +232,6 @@ def extract_title_from_md(filepath: str) -> str:
                     return clean.lstrip("# ").strip()
     except Exception:
         pass
-    # शीर्षक न सापडल्यास फाईलचे नाव स्वच्छ करून दाखवते
     base = os.path.splitext(os.path.basename(filepath))[0]
     return base.replace("-", " ").title()
 
@@ -330,8 +328,7 @@ def build_grantha_readme(grantha: dict, chapters: list) -> str:
         "",
     ])
 
-    return "
-".join(lines)
+    return "\n".join(lines)
 
 
 def build_root_readme(grantha_summaries: list) -> str:
@@ -379,8 +376,7 @@ def build_root_readme(grantha_summaries: list) -> str:
         "",
     ])
 
-    return "
-".join(lines)
+    return "\n".join(lines)
 
 
 def main():
@@ -391,49 +387,37 @@ def main():
         folder = grantha["folder"]
         os.makedirs(folder, exist_ok=True)
 
-        # फोल्डरमधील सर्व प्रकरणे स्कॅन करणे
         chapters = scan_chapters(folder)
 
-        # प्रत्येक प्रकरणाची स्वतंत्र PDF तयार करणे
         combined_md_parts = [
             f"# {grantha['code']}: {grantha['title_mr']} ({grantha['title_en']})",
             f"**विभाग:** {grantha['category']}",
             f"**परिचय:** {grantha['description']}",
-            "
----
-",
+            "\n---\n",
         ]
 
         if not chapters:
             combined_md_parts.append(
-                "## सूचना
-या ग्रंथाची प्रकरणे अद्याप अपलोड केलेली नाहीत. प्रकरणे जोडताच संपूर्ण ग्रंथ येथे आपोआप संकलित होईल."
+                "## सूचना\nया ग्रंथाची प्रकरणे अद्याप अपलोड केलेली नाहीत. प्रकरणे जोडताच संपूर्ण ग्रंथ येथे आपोआप संकलित होईल."
             )
         else:
             for idx, (fname, title, fpath) in enumerate(chapters):
                 with open(fpath, "r", encoding="utf-8") as cf:
                     chapter_md = cf.read()
 
-                # वैयक्तिक प्रकरण PDF
                 single_pdf_name = os.path.splitext(fname)[0] + ".pdf"
                 single_pdf_path = os.path.join("pdf", folder, single_pdf_name)
                 render_markdown_to_pdf(chapter_md, single_pdf_path)
                 print(f"[PDF] तयार झाले: {single_pdf_path}")
 
-                # एकत्रित ग्रंथ पुस्तकासाठी जोडणे
                 if idx > 0:
-                    combined_md_parts.append('<div class="chapter-break"></div>
-')
+                    combined_md_parts.append('<div class="chapter-break"></div>\n')
                 combined_md_parts.append(chapter_md)
 
-        # संपूर्ण ग्रंथाचे एकत्रित PDF पुस्तक तयार करणे
         book_pdf_path = os.path.join("pdf", folder, f"{folder}-sampurna-grantha.pdf")
-        render_markdown_to_pdf("
-
-".join(combined_md_parts), book_pdf_path)
+        render_markdown_to_pdf("\n\n".join(combined_md_parts), book_pdf_path)
         print(f"[BOOK PDF] तयार झाले: {book_pdf_path}")
 
-        # फोल्डरचा README.md अपडेट करणे
         grantha_readme_path = os.path.join(folder, "README.md")
         with open(grantha_readme_path, "w", encoding="utf-8") as rf:
             rf.write(build_grantha_readme(grantha, chapters))
@@ -444,7 +428,6 @@ def main():
             "count": len(chapters),
         })
 
-    # मुख्य रिपॉझिटरीचा README.md अपडेट करणे
     with open("README.md", "w", encoding="utf-8") as root_f:
         root_f.write(build_root_readme(grantha_summaries))
     print("[ROOT README] अपडेट झाले: README.md")
