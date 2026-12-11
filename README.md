@@ -1,39 +1,71 @@
-# रावण रचित संपूर्ण ग्रंथ संग्रह – मराठी प्रकल्प (Ravana Grantha Sangraha) 📜🌿
+# रावण रचित संपूर्ण ग्रंथ संग्रह – लोकायुक्त आवृत्ती (मराठी प्रकल्प)
 
-**दशग्रीव रावण रचित १३ प्राचीन ग्रंथांचे जनसामान्यांना समजणारे ('लोकायुक्त') सोपे मराठी रूपांतर (Auto-Index & Auto-PDF)**
-
----
-
-## प्रकल्पाविषयी (About the Project)
-
-या ओपन-सोर्स GitHub प्रकल्पामध्ये रावणाच्या नावावर प्रसिद्ध असलेल्या **सर्व १३ ग्रंथांसाठी स्वतंत्र फोल्डर्स** तयार केले आहेत. या रिपॉझिटरीमध्ये **GitHub Actions Auto-Builder** सक्रिय असल्याने, कोणत्याही फोल्डरमध्ये नवीन `.md` प्रकरण अपलोड करताच:
-1. त्या ग्रंथाची व मुख्य प्रकल्पाची **अनुक्रमणिका (`README.md`) आपोआप अपडेट** होते.
-2. प्रत्येक प्रकरणाची स्वतंत्र **मराठी PDF फाईल** आणि संपूर्ण ग्रंथाचे **एकत्रित PDF पुस्तक** आपोआप तयार होते.
+**दशग्रीव रावणाच्या नावावर प्रसिद्ध असलेल्या सर्व १३ प्राचीन ग्रंथांचे सोप्या, तर्कशुद्ध आणि कृतिशील मराठीत संकलन**
 
 ---
 
-## १३ ग्रंथांची मुख्य अनुक्रमणिका (Master Index)
-
-| क्र. | ग्रंथाचे नाव (मराठी व इंग्रजी) | उपलब्ध प्रकरणे | अनुक्रमणिका (Folder) | संपूर्ण ग्रंथ PDF |
-| :--- | :--- | :---: | :--- | :--- |
-| 01 | **अर्कप्रकाश (दशशतकात्मक अर्कप्रकाश)** (Arka Prakasha) | 0 | [01-arkaprakasha/README.md](./01-arkaprakasha/README.md) | [📥 PDF पुस्तक](./pdf/01-arkaprakasha/01-arkaprakasha-sampurna-grantha.pdf) |
-| 02 | **कुमारतंत्र** (Kumara Tantra) | 0 | [02-kumaratantra/README.md](./02-kumaratantra/README.md) | [📥 PDF पुस्तक](./pdf/02-kumaratantra/02-kumaratantra-sampurna-grantha.pdf) |
-| 03 | **नाडीपरीक्षा** (Nadi Pariksha) | 0 | [03-nadipariksha/README.md](./03-nadipariksha/README.md) | [📥 PDF पुस्तक](./pdf/03-nadipariksha/03-nadipariksha-sampurna-grantha.pdf) |
-| 04 | **रावण संहिता** (Ravana Samhita) | 0 | [04-ravana-samhita/README.md](./04-ravana-samhita/README.md) | [📥 PDF पुस्तक](./pdf/04-ravana-samhita/04-ravana-samhita-sampurna-grantha.pdf) |
-| 05 | **अरुण संहिता** (Arun Samhita) | 0 | [05-arun-samhita/README.md](./05-arun-samhita/README.md) | [📥 PDF पुस्तक](./pdf/05-arun-samhita/05-arun-samhita-sampurna-grantha.pdf) |
-| 06 | **शिवतांडव स्तोत्र** (Shiva Tandava Stotra) | 0 | [06-shiva-tandava-stotra/README.md](./06-shiva-tandava-stotra/README.md) | [📥 PDF पुस्तक](./pdf/06-shiva-tandava-stotra/06-shiva-tandava-stotra-sampurna-grantha.pdf) |
-| 07 | **उड्डीशतंत्र** (Uddisha Tantra) | 0 | [07-uddisha-tantra/README.md](./07-uddisha-tantra/README.md) | [📥 PDF पुस्तक](./pdf/07-uddisha-tantra/07-uddisha-tantra-sampurna-grantha.pdf) |
-| 08 | **दशपटलात्मक तंत्र** (Dashapatalatmaka Tantra) | 0 | [08-dashapatalatmaka-tantra/README.md](./08-dashapatalatmaka-tantra/README.md) | [📥 PDF पुस्तक](./pdf/08-dashapatalatmaka-tantra/08-dashapatalatmaka-tantra-sampurna-grantha.pdf) |
-| 09 | **रावण कृत इंद्रजाल** (Ravana Indrajala) | 0 | [09-indrajala/README.md](./09-indrajala/README.md) | [📥 PDF पुस्तक](./pdf/09-indrajala/09-indrajala-sampurna-grantha.pdf) |
-| 10 | **अंकप्रकाश** (Anka Prakasha) | 0 | [10-ankaprakasha/README.md](./10-ankaprakasha/README.md) | [📥 PDF पुस्तक](./pdf/10-ankaprakasha/10-ankaprakasha-sampurna-grantha.pdf) |
-| 11 | **प्राकृत कामधेनु** (Prakrit Kamadhenu) | 0 | [11-prakrit-kamadhenu/README.md](./11-prakrit-kamadhenu/README.md) | [📥 PDF पुस्तक](./pdf/11-prakrit-kamadhenu/11-prakrit-kamadhenu-sampurna-grantha.pdf) |
-| 12 | **प्राकृत लंकेश्वर** (Prakrit Lankeshwar) | 0 | [12-prakrit-lankeshwar/README.md](./12-prakrit-lankeshwar/README.md) | [📥 PDF पुस्तक](./pdf/12-prakrit-lankeshwar/12-prakrit-lankeshwar-sampurna-grantha.pdf) |
-| 13 | **रावणीयम् / ऋग्वेद भाष्य** (Ravaniyam & Rigveda Bhashya) | 0 | [13-ravaniyam-rigveda-bhashya/README.md](./13-ravaniyam-rigveda-bhashya/README.md) | [📥 PDF पुस्तक](./pdf/13-ravaniyam-rigveda-bhashya/13-ravaniyam-rigveda-bhashya-sampurna-grantha.pdf) |
+## प्रकल्पाची वैशिष्ट्ये
+- **लोकायुक्त मांडणी:** प्रत्येक श्लोकाचा मूळ संस्कृत पाठ, तीन-टप्प्यांचा विसंगतीविरहित शब्दकोश, सरळ भावार्थ आणि रावण-मंदोदरी संवाद.
+- **शतकवार व अध्यायवार सुसूत्र रचना:** मोठ्या ग्रंथांसाठी स्वतंत्र शतक/पटल उप-फोल्डर्स.
+- **स्वयंचलित महापुस्तक (Auto-PDF):** सर्व प्रकाशित भाग एकत्र जोडून तयार केलेले संपूर्ण मराठी PDF पुस्तक (`pdf/SAMPURNA_RAVANA_GRANTHA_SANGRAHA.pdf`).
 
 ---
 
-## परवाना आणि वैद्यकीय सूचना (License & Disclaimer)
+## संपूर्ण १३ ग्रंथांची मुख्य अनुक्रमणिका (Master Index)
 
-हा संपूर्ण प्रकल्प **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** परवान्याअंतर्गत सर्वांसाठी विनामूल्य खुला आहे.
+### [१. अर्कप्रकाश (Arka Prakasha)](./01-arkaprakasha/README.md) — *⏳ नियोजित*
+- **विभाग:** आयुर्वेद व अर्क विज्ञान
+- **वर्णन:** वनस्पती, फळे, मसाले व खनिजांचे वाफेद्वारे अर्क (Distillation) काढण्याचे १,००० श्लोकांचे व १० शतकांचे परिपूर्ण शास्त्र.
 
-*This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.*
+### [२. कुमारतंत्र (Kumara Tantra)](./02-kumaratantra/README.md) — *⏳ नियोजित*
+- **विभाग:** बालरोग व स्त्रीरोग चिकित्सा
+- **वर्णन:** लहान मुलांचे आजार, बालग्रह, संसर्गजन्य रोग आणि गर्भवती स्त्रियांच्या आरोग्याचे प्राचीन चिकित्सा शास्त्र.
+
+### [३. नाडीपरीक्षा (Nadi Pariksha)](./03-nadi-pariksha/README.md) — *⏳ नियोजित*
+- **विभाग:** आयुर्वेदिक निदानशास्त्र
+- **वर्णन:** हाताच्या नाडीच्या गतीवरून वात, पित्त आणि कफ या त्रिदोषांचे व शरीरातील आजारांचे अचूक निदान करण्याचे शास्त्र.
+
+### [४. रावण संहिता (Ravana Samhita)](./04-ravana-samhita/README.md) — *⏳ नियोजित*
+- **विभाग:** ज्योतिष, वास्तुशास्त्र व औषधी संग्रह
+- **वर्णन:** ग्रह-नक्षत्रांचा अभ्यास, जन्मकुंडली, वास्तुशास्त्र आणि व्यावहारिक वनौषधी प्रयोगांचा विशाल संग्रह ग्रंथ.
+
+### [५. अरुण संहिता (Aruna Samhita)](./05-aruna-samhita/README.md) — *⏳ नियोजित*
+- **विभाग:** सामुद्रिक शास्त्र व फलज्योतिष
+- **वर्णन:** सूर्याचा सारथी अरुण आणि रावण यांच्या संवादातून उलगडणारे जन्मकुंडली, हस्तरेषा व सामुद्रिक शास्त्र.
+
+### [६. शिवतांडव स्तोत्र (Shiva Tandava Stotram)](./06-shiva-tandava-stotra/README.md) — *⏳ नियोजित*
+- **विभाग:** संस्कृत काव्य व छंदशास्त्र
+- **वर्णन:** पंचचामर छंदातील ओजस्वी संस्कृत स्तोत्र, मूळ पाठ, तीन-टप्प्यांचा शब्दकोश व काव्यशास्त्रीय निरूपण.
+
+### [७. उड्डीशतंत्र (Uddisha Tantra)](./07-uddisha-tantra/README.md) — *⏳ नियोजित*
+- **विभाग:** वनौषधी प्रयोग व तंत्रशास्त्र
+- **वर्णन:** दहा पटलांमध्ये विभागलेला वनौषधींचे विशेष गुणधर्म आणि पारंपरिक प्रयोगांचा ऐतिहासिक संग्रह.
+
+### [८. दशपटलात्मक तंत्र (Dashapatalatmaka Tantra)](./08-dashapatalatmaka-tantra/README.md) — *⏳ नियोजित*
+- **विभाग:** उपासना व पारंपरिक पद्धती
+- **वर्णन:** दहा पटलांतील पारंपरिक उपासना पद्धती आणि सांस्कृतिक संदर्भांचे शास्त्रीय संकलन.
+
+### [९. इंद्रजाल (Indrajala)](./09-indrajala/README.md) — *⏳ नियोजित*
+- **विभाग:** प्राचीन वनस्पती व लोकविद्या संदर्भ
+- **वर्णन:** अथर्ववेदमूलक प्राचीन विद्या, वनस्पतींचे अद्भुत गुणधर्म आणि ऐतिहासिक संदर्भांचा चिकित्सक अभ्यास.
+
+### [१०. अंकप्रकाश (Anka Prakasha)](./10-anka-prakasha/README.md) — *⏳ नियोजित*
+- **विभाग:** प्राचीन अंकशास्त्र व संख्याशास्त्र
+- **वर्णन:** प्राचीन भारतीय संख्याशास्त्र आणि अंकगणिताशी संबंधित उपलब्ध ऐतिहासिक संदर्भ.
+
+### [११. प्राकृत कामधेनु (Prakrit Kamadhenu)](./11-prakrit-kamadhenu/README.md) — *⏳ नियोजित*
+- **विभाग:** प्राकृत भाषा व व्याकरण
+- **वर्णन:** प्राकृत भाषेचे व्याकरण, शब्दांची व्युत्पत्ती आणि प्राचीन भाषाशास्त्रावरील उपलब्ध संदर्भ.
+
+### [१२. प्राकृत लंकेश्वर (Prakrit Lankeshwar)](./12-prakrit-lankeshwar/README.md) — *⏳ नियोजित*
+- **विभाग:** प्राकृत साहित्य व छंदशास्त्र
+- **वर्णन:** प्राकृत भाषेतील काव्यरचना आणि साहित्यशास्त्राच्या नियमांचे ऐतिहासिक संकलन.
+
+### [१३. रावणीयम् / ऋग्वेद भाष्य (Ravaniyam)](./13-ravaniyam-rigveda-bhashya/README.md) — *⏳ नियोजित*
+- **विभाग:** वेदभाष्य व स्वरशास्त्र
+- **वर्णन:** ऋग्वेद संहितेवरील भाष्य आणि वैदिक उच्चारण-स्वरशास्त्रातील उपलब्ध ऐतिहासिक उल्लेख.
+
+---
+## लेखन नियम व प्रकल्प दस्तऐवज
+- **[लेखन व शैलीचे कठोर नियम (`AI_RULES_RAVANA.md`)](./AI_RULES_RAVANA.md)**
+- **[एकत्रित महापुस्तक (Master Markdown)](./SAMPURNA_RAVANA_GRANTHA_SANGRAHA.md)**
