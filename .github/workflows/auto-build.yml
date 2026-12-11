@@ -30,7 +30,7 @@ jobs:
       - name: 3. Install Marathi Fonts & WeasyPrint Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y fonts-noto-core fonts-noto-extra fonts-lohit-deva libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf2.0-0 libffi-dev shared-mime-info
+          sudo apt-get install -y fonts-noto-core fonts-noto-extra fonts-lohit-deva libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libffi-dev shared-mime-info || sudo apt-get install -y fonts-noto-core fonts-noto-extra fonts-lohit-deva libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-xlib-2.0-0 libffi-dev shared-mime-info
           pip install --upgrade pip
           pip install markdown weasyprint
 
