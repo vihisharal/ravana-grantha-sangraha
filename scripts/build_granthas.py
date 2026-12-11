@@ -1,437 +1,415 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-
-"""
-Auto-Builder Script for 'रावण रचित संपूर्ण ग्रंथ संग्रह – मराठी प्रकल्प'
-हे स्क्रिप्ट GitHub Actions द्वारे आपोआप चालवले जाते आणि खालील कामे करते:
-1. १३ ग्रंथांसाठी १३ स्वतंत्र फोल्डर्स तयार ठेवते.
-2. प्रत्येक फोल्डरमधील प्रत्यक्ष उपलब्ध .md धड्यांचे शीर्षक वाचून त्या फोल्डरचा README.md आपोआप अपडेट करते.
-3. मुख्य रिपॉझिटरीचा मास्टर README.md अपडेट करते.
-4. प्रत्येक ग्रंथाचे स्वतंत्र मराठी PDF पुस्तक (pdf/<grantha>.pdf) आणि प्रत्येक धड्याचे PDF तयार करते.
-"""
-
 import os
+import re
+import glob
 import markdown
-from weasyprint import HTML
+from weasyprint import HTML, CSS
 
-GRANTHA_METADATA = [
+GRANTHAS = [
     {
         "folder": "01-arkaprakasha",
-        "code": "Grantha-01",
-        "title_mr": "अर्कप्रकाश (दशशतकात्मक अर्कप्रकाश)",
-        "title_en": "Arka Prakasha",
-        "category": "आयुर्वेद आणि वनस्पती अर्क चिकित्सा शास्त्र (Distillation Science)",
-        "status": "संपूर्ण मूळ ग्रंथ उपलब्ध (१० शतके / १,००० श्लोक)",
-        "description": "लंकाधिपती रावण आणि मंदोदरी यांच्या संवादाच्या रूपात रचलेला आयुर्वेदातील 'अर्क कल्पना' (Distillation) यावरील प्रमाणित ग्रंथ.",
+        "title": "१. अर्कप्रकाश (Arka Prakasha)",
+        "category": "आयुर्वेद व अर्क विज्ञान",
+        "desc": "वनस्पती, फळे, मसाले व खनिजांचे वाफेद्वारे अर्क (Distillation) काढण्याचे १,००० श्लोकांचे व १० शतकांचे परिपूर्ण शास्त्र.",
+        "subfolders": [f"shatak-{i:02d}" for i in range(1, 11)],
+        "sub_label": "शतक"
     },
     {
         "folder": "02-kumaratantra",
-        "code": "Grantha-02",
-        "title_mr": "कुमारतंत्र",
-        "title_en": "Kumara Tantra",
-        "category": "बालरोग आणि गर्भिणी चिकित्सा (Pediatrics & Maternal Care)",
-        "status": "संपूर्ण मूळ ग्रंथ उपलब्ध",
-        "description": "लहान मुलांचे आजार (बालग्रह), नवजात बालकांची काळजी, औषधी धूपन आणि बालरोग निवारणाचे प्राचीन आयुर्वेदिक शास्त्र.",
+        "title": "२. कुमारतंत्र (Kumara Tantra)",
+        "category": "बालरोग व स्त्रीरोग चिकित्सा",
+        "desc": "लहान मुलांचे आजार, बालग्रह, संसर्गजन्य रोग आणि गर्भवती स्त्रियांच्या आरोग्याचे प्राचीन चिकित्सा शास्त्र.",
+        "subfolders": [],
+        "sub_label": "अध्याय"
     },
     {
-        "folder": "03-nadipariksha",
-        "code": "Grantha-03",
-        "title_mr": "नाडीपरीक्षा",
-        "title_en": "Nadi Pariksha",
-        "category": "आयुर्वेदिक निदान शास्त्र (Pulse Diagnosis)",
-        "status": "संपूर्ण मूळ ग्रंथ उपलब्ध",
-        "description": "हाताच्या मनगटावरील नाडी तपासून शरीरातील वात, पित्त आणि कफ या दोषांचे तसेच आजारांचे सूक्ष्म निदान करण्याचे शास्त्र.",
+        "folder": "03-nadi-pariksha",
+        "title": "३. नाडीपरीक्षा (Nadi Pariksha)",
+        "category": "आयुर्वेदिक निदानशास्त्र",
+        "desc": "हाताच्या नाडीच्या गतीवरून वात, पित्त आणि कफ या त्रिदोषांचे व शरीरातील आजारांचे अचूक निदान करण्याचे शास्त्र.",
+        "subfolders": [],
+        "sub_label": "प्रकरण"
     },
     {
         "folder": "04-ravana-samhita",
-        "code": "Grantha-04",
-        "title_mr": "रावण संहिता",
-        "title_en": "Ravana Samhita",
-        "category": "ज्योतिष, वास्तुशास्त्र, आयुर्वेद आणि उपासना महाकोश",
-        "status": "प्रमाणित संकलित ग्रंथ उपलब्ध",
-        "description": "ज्योतिषशास्त्र, ग्रह-नक्षत्र फलित, वास्तुदोष निवारण, शिवोपासना आणि निवडक वनौषधी प्रयोगांचा विशाल संग्रह.",
+        "title": "४. रावण संहिता (Ravana Samhita)",
+        "category": "ज्योतिष, वास्तुशास्त्र व औषधी संग्रह",
+        "desc": "ग्रह-नक्षत्रांचा अभ्यास, जन्मकुंडली, वास्तुशास्त्र आणि व्यावहारिक वनौषधी प्रयोगांचा विशाल संग्रह ग्रंथ.",
+        "subfolders": [],
+        "sub_label": "अध्याय"
     },
     {
-        "folder": "05-arun-samhita",
-        "code": "Grantha-05",
-        "title_mr": "अरुण संहिता",
-        "title_en": "Arun Samhita",
-        "category": "जन्मकुंडली आणि सामुद्रिक शास्त्र (Astrology & Palmistry)",
-        "status": "उपलब्ध व संकलित",
-        "description": "सूर्याचा सारथी अरुण आणि लंकाधिपती रावण यांच्या संवादातून उलगडलेले कुंडली व सामुद्रिक शास्त्र.",
+        "folder": "05-aruna-samhita",
+        "title": "५. अरुण संहिता (Aruna Samhita)",
+        "category": "सामुद्रिक शास्त्र व फलज्योतिष",
+        "desc": "सूर्याचा सारथी अरुण आणि रावण यांच्या संवादातून उलगडणारे जन्मकुंडली, हस्तरेषा व सामुद्रिक शास्त्र.",
+        "subfolders": [],
+        "sub_label": "अध्याय"
     },
     {
         "folder": "06-shiva-tandava-stotra",
-        "code": "Grantha-06",
-        "title_mr": "शिवतांडव स्तोत्र",
-        "title_en": "Shiva Tandava Stotra",
-        "category": "स्तोत्र साहित्य आणि काव्यशास्त्र (Sacred Hymn & Poetics)",
-        "status": "संपूर्ण मूळ स्तोत्र उपलब्ध (१६ श्लोक)",
-        "description": "भगवान शंकराच्या तांडव नृत्याचे आणि दिव्य रूपाचे वर्णन करणारे पंचचामर छंदातील अजरामर संस्कृत काव्य.",
+        "title": "६. शिवतांडव स्तोत्र (Shiva Tandava Stotram)",
+        "category": "संस्कृत काव्य व छंदशास्त्र",
+        "desc": "पंचचामर छंदातील ओजस्वी संस्कृत स्तोत्र, मूळ पाठ, तीन-टप्प्यांचा शब्दकोश व काव्यशास्त्रीय निरूपण.",
+        "subfolders": [],
+        "sub_label": "श्लोक खंड"
     },
     {
         "folder": "07-uddisha-tantra",
-        "code": "Grantha-07",
-        "title_mr": "उड्डीशतंत्र",
-        "title_en": "Uddisha Tantra",
-        "category": "वनौषधी प्रयोग आणि आगम-तंत्र शास्त्र (Herbal & Tantra Lore)",
-        "status": "संपूर्ण मूळ ग्रंथ उपलब्ध (१० पटल)",
-        "description": "भगवान शिव आणि रावण यांच्या संवादातील १० पटलांचा (अध्यायांचा) प्राचीन ग्रंथ; वनस्पती प्रयोग व उपासना विचार.",
+        "title": "७. उड्डीशतंत्र (Uddisha Tantra)",
+        "category": "वनौषधी प्रयोग व तंत्रशास्त्र",
+        "desc": "दहा पटलांमध्ये विभागलेला वनौषधींचे विशेष गुणधर्म आणि पारंपरिक प्रयोगांचा ऐतिहासिक संग्रह.",
+        "subfolders": [f"patal-{i:02d}" for i in range(1, 11)],
+        "sub_label": "पटल"
     },
     {
         "folder": "08-dashapatalatmaka-tantra",
-        "code": "Grantha-08",
-        "title_mr": "दशपटलात्मक तंत्र",
-        "title_en": "Dashapatalatmaka Tantra",
-        "category": "शैव आगम आणि उपासना पद्धती (Shaiva Upasana)",
-        "status": "संकलित संदर्भ उपलब्ध",
-        "description": "दहा पटलांमध्ये (विभागांमध्ये) विभागलेली शैव उपासना, ध्यानधारणा आणि आगम पद्धती.",
+        "title": "८. दशपटलात्मक तंत्र (Dashapatalatmaka Tantra)",
+        "category": "उपासना व पारंपरिक पद्धती",
+        "desc": "दहा पटलांतील पारंपरिक उपासना पद्धती आणि सांस्कृतिक संदर्भांचे शास्त्रीय संकलन.",
+        "subfolders": [f"patal-{i:02d}" for i in range(1, 11)],
+        "sub_label": "पटल"
     },
     {
         "folder": "09-indrajala",
-        "code": "Grantha-09",
-        "title_mr": "रावण कृत इंद्रजाल",
-        "title_en": "Ravana Indrajala",
-        "category": "अथर्ववेदमूलक प्राचीन विद्या आणि वनस्पती विज्ञान",
-        "status": "संकलित व ऐतिहासिक संदर्भ उपलब्ध",
-        "description": "प्राचीन भारतातील कौतुक विद्या, निसर्गविज्ञान आणि वनस्पतींच्या अद्भुत गुणधर्मांचा ऐतिहासिक अभ्यास.",
+        "title": "९. इंद्रजाल (Indrajala)",
+        "category": "प्राचीन वनस्पती व लोकविद्या संदर्भ",
+        "desc": "अथर्ववेदमूलक प्राचीन विद्या, वनस्पतींचे अद्भुत गुणधर्म आणि ऐतिहासिक संदर्भांचा चिकित्सक अभ्यास.",
+        "subfolders": [],
+        "sub_label": "विभाग"
     },
     {
-        "folder": "10-ankaprakasha",
-        "code": "Grantha-10",
-        "title_mr": "अंकप्रकाश",
-        "title_en": "Anka Prakasha",
-        "category": "प्राचीन भारतीय संख्याशास्त्र आणि गणित (Numerology & Mathematics)",
-        "status": "दुर्मीळ ग्रंथ – संकलित संदर्भ उपलब्ध",
-        "description": "प्राचीन भारतीय अंकशास्त्र, संख्यांचे गुणधर्म आणि कालगणनेशी संबंधित संकलित संदर्भ.",
+        "folder": "10-anka-prakasha",
+        "title": "१०. अंकप्रकाश (Anka Prakasha)",
+        "category": "प्राचीन अंकशास्त्र व संख्याशास्त्र",
+        "desc": "प्राचीन भारतीय संख्याशास्त्र आणि अंकगणिताशी संबंधित उपलब्ध ऐतिहासिक संदर्भ.",
+        "subfolders": [],
+        "sub_label": "विभाग"
     },
     {
         "folder": "11-prakrit-kamadhenu",
-        "code": "Grantha-11",
-        "title_mr": "प्राकृत कामधेनु",
-        "title_en": "Prakrit Kamadhenu",
-        "category": "प्राकृत भाषा व्याकरण (Prakrit Grammar)",
-        "status": "दुर्मीळ ग्रंथ – संकलित व व्याकरणिक संदर्भ उपलब्ध",
-        "description": "संस्कृतमधून प्राकृत भाषा कशी तयार होते, याचे व्याकरणिक नियम सांगणारा प्राचीन ग्रंथ.",
+        "title": "११. प्राकृत कामधेनु (Prakrit Kamadhenu)",
+        "category": "प्राकृत भाषा व व्याकरण",
+        "desc": "प्राकृत भाषेचे व्याकरण, शब्दांची व्युत्पत्ती आणि प्राचीन भाषाशास्त्रावरील उपलब्ध संदर्भ.",
+        "subfolders": [],
+        "sub_label": "विभाग"
     },
     {
         "folder": "12-prakrit-lankeshwar",
-        "code": "Grantha-12",
-        "title_mr": "प्राकृत लंकेश्वर",
-        "title_en": "Prakrit Lankeshwar",
-        "category": "प्राकृत साहित्यशास्त्र आणि छंदशास्त्र (Prakrit Literature & Poetics)",
-        "status": "दुर्मीळ ग्रंथ – संकलित संदर्भ उपलब्ध",
-        "description": "प्राकृत काव्याचे अलंकार, छंद आणि साहित्यिक नियमांचे विवेचन करणारा ग्रंथ.",
+        "title": "१२. प्राकृत लंकेश्वर (Prakrit Lankeshwar)",
+        "category": "प्राकृत साहित्य व छंदशास्त्र",
+        "desc": "प्राकृत भाषेतील काव्यरचना आणि साहित्यशास्त्राच्या नियमांचे ऐतिहासिक संकलन.",
+        "subfolders": [],
+        "sub_label": "विभाग"
     },
     {
         "folder": "13-ravaniyam-rigveda-bhashya",
-        "code": "Grantha-13",
-        "title_mr": "रावणीयम् / ऋग्वेद भाष्य",
-        "title_en": "Ravaniyam & Rigveda Bhashya",
-        "category": "वेदभाष्य, पदपाठ आणि स्वरशास्त्र (Vedic Phonetics & Commentary)",
-        "status": "दुर्मीळ ग्रंथ – प्राचीन टीकाकारांतील संदर्भ उपलब्ध",
-        "description": "ऋग्वेदाच्या मंत्रांचा अर्थ, पदपाठ आणि वैदिक स्वरशास्त्रावरील रावणाच्या टीकेचे संकलित संशोधन.",
-    },
+        "title": "१३. रावणीयम् / ऋग्वेद भाष्य (Ravaniyam)",
+        "category": "वेदभाष्य व स्वरशास्त्र",
+        "desc": "ऋग्वेद संहितेवरील भाष्य आणि वैदिक उच्चारण-स्वरशास्त्रातील उपलब्ध ऐतिहासिक उल्लेख.",
+        "subfolders": [],
+        "sub_label": "विभाग"
+    }
 ]
 
-PDF_CSS = """
-@page {
-    size: A4;
-    margin: 20mm 18mm 20mm 18mm;
-    @bottom-center {
-        content: "रावण रचित संपूर्ण ग्रंथ संग्रह – मराठी प्रकल्प | पान " counter(page) " / " counter(pages);
-        font-family: 'Noto Sans Devanagari', 'Lohit Devanagari', sans-serif;
-        font-size: 9pt;
-        color: #555555;
-    }
-}
-body {
-    font-family: 'Noto Sans Devanagari', 'Lohit Devanagari', sans-serif;
-    font-size: 11.5pt;
-    line-height: 1.75;
-    color: #1f2937;
-}
-h1 {
-    color: #7c2d12;
-    font-size: 20pt;
-    border-bottom: 2px solid #c2410c;
-    padding-bottom: 6px;
-    margin-top: 10px;
-    break-after: avoid;
-}
-h2 {
-    color: #9a3412;
-    font-size: 15pt;
-    border-bottom: 1px solid #fed7aa;
-    padding-bottom: 4px;
-    margin-top: 22px;
-    break-after: avoid;
-}
-h3 {
-    color: #b45309;
-    font-size: 12.5pt;
-    margin-top: 16px;
-    break-after: avoid;
-}
-blockquote {
-    background-color: #fff7ed;
-    border-left: 4px solid #ea580c;
-    padding: 10px 14px;
-    margin: 12px 0;
-    font-style: normal;
-    color: #431407;
-    break-inside: avoid;
-}
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 14px 0;
-    font-size: 10pt;
-    break-inside: avoid;
-}
-th, td {
-    border: 1px solid #cbd5e1;
-    padding: 8px 10px;
-    text-align: left;
-}
-th {
-    background-color: #ffedd5;
-    color: #7c2d12;
-    font-weight: bold;
-}
-tr:nth-child(even) {
-    background-color: #f8fafc;
-}
-hr {
-    border: none;
-    border-top: 1px solid #e2e8f0;
-    margin: 18px 0;
-}
-.chapter-break {
-    page-break-before: always;
-}
-.disclaimer-box {
-    margin-top: 24px;
-    padding: 10px 12px;
-    background-color: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    font-size: 9.5pt;
-    color: #334155;
-    break-inside: avoid;
-}
-"""
+MARATHI_DIGITS = str.maketrans("0123456789", "०१२३४५६७८९")
 
+def to_marathi_num(num):
+    return str(num).translate(MARATHI_DIGITS)
 
-def extract_title_from_md(filepath: str) -> str:
-    """Markdown फाईलमधील पहिले मुख्य शीर्षक (# ...) काढते."""
-    try:
-        with open(filepath, "r", encoding="utf-8") as f:
-            for line in f:
-                clean = line.strip()
-                if clean.startswith("# "):
-                    return clean.lstrip("# ").strip()
-    except Exception:
-        pass
-    base = os.path.splitext(os.path.basename(filepath))[0]
-    return base.replace("-", " ").title()
+def extract_title(md_path):
+    with open(md_path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line.startswith("# "):
+                return line[2:].strip()
+    return os.path.basename(md_path)
 
-
-def scan_chapters(folder_path: str) -> list:
-    """फोल्डरमधील README.md सोडून इतर सर्व .md फाईल्सची क्रमवार यादी देते."""
-    if not os.path.exists(folder_path):
+def get_sorted_md_files(directory):
+    if not os.path.exists(directory):
         return []
     files = [
-        f for f in os.listdir(folder_path)
-        if f.endswith(".md") and f.lower() != "readme.md"
+        os.path.join(directory, f)
+        for f in os.listdir(directory)
+        if f.endswith(".md") and f != "README.md"
     ]
-    files.sort()
-    chapters = []
-    for fname in files:
-        fpath = os.path.join(folder_path, fname)
-        title = extract_title_from_md(fpath)
-        chapters.append((fname, title, fpath))
-    return chapters
+    return sorted(files)
 
+def build_subfolder_readme(grantha, sub_dir, sub_name):
+    md_files = get_sorted_md_files(sub_dir)
+    sub_num = sub_name.split("-")[-1]
+    marathi_num = to_marathi_num(int(sub_num))
+    lines = [
+        f"# {grantha['title']} – {grantha['sub_label']} {marathi_num} ({sub_name})",
+        "",
+        f"**मूळ ग्रंथ:** [{grantha['title']}](../README.md)",
+        "",
+        "---",
+        "",
+        "## श्लोक अनुक्रमणिका (Index)",
+        ""
+    ]
+    if not md_files:
+        lines.append("*या विभागातील श्लोक लवकरच जोडले जातील.*")
+    else:
+        for idx, fpath in enumerate(md_files, 1):
+            fname = os.path.basename(fpath)
+            title = extract_title(fpath)
+            lines.append(f"{idx}. **[{title}](./{fname})**")
+    lines.extend([
+        "",
+        "---",
+        "*स्वयंचलित अद्ययावत अनुक्रमणिका (Auto-generated by GitHub Actions)*"
+    ])
+    readme_path = os.path.join(sub_dir, "README.md")
+    with open(readme_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    return md_files
 
-def render_markdown_to_pdf(md_text: str, output_pdf_path: str):
-    """Markdown मजकुराचे सुंदर मराठी PDF मध्ये रूपांतर करते."""
-    html_body = markdown.markdown(
-        md_text,
-        extensions=["tables", "fenced_code", "nl2br"]
-    )
+def build_grantha_readme(grantha):
+    folder = grantha["folder"]
+    os.makedirs(folder, exist_ok=True)
+    lines = [
+        f"# {grantha['title']}",
+        "",
+        f"**विषय विभाग:** {grantha['category']}  ",
+        f"**परिचय:** {grantha['desc']}",
+        "",
+        "---",
+        "",
+        "## संपूर्ण अनुक्रमणिका (Index)",
+        ""
+    ]
+    all_grantha_md_files = []
+    if grantha["subfolders"]:
+        for sub in grantha["subfolders"]:
+            sub_dir = os.path.join(folder, sub)
+            os.makedirs(sub_dir, exist_ok=True)
+            sub_files = build_subfolder_readme(grantha, sub_dir, sub)
+            all_grantha_md_files.extend(sub_files)
+            sub_num = to_marathi_num(int(sub.split("-")[-1]))
+            count_text = f"({to_marathi_num(len(sub_files))} भाग उपलब्ध)" if sub_files else "(लवकरच येत आहे)"
+            lines.append(f"### [{grantha['sub_label']} {sub_num} (`{sub}`)](./{sub}/README.md) {count_text}")
+            for fpath in sub_files:
+                rel_path = f"./{sub}/{os.path.basename(fpath)}"
+                title = extract_title(fpath)
+                lines.append(f"- **[{title}]({rel_path})**")
+            lines.append("")
+    else:
+        direct_files = get_sorted_md_files(folder)
+        all_grantha_md_files.extend(direct_files)
+        if not direct_files:
+            lines.append("*या ग्रंथाचे धडे लवकरच जोडले जातील.*")
+        else:
+            for idx, fpath in enumerate(direct_files, 1):
+                fname = os.path.basename(fpath)
+                title = extract_title(fpath)
+                lines.append(f"{idx}. **[{title}](./{fname})**")
+
+    lines.extend([
+        "",
+        "---",
+        "### महत्त्वाची सूचना (Disclaimer)",
+        "> ही माहिती केवळ शैक्षणिक, ऐतिहासिक आणि प्राथमिक आरोग्य साक्षरतेसाठी आहे. कोणताही उपचार करण्यापूर्वी नोंदणीकृत डॉक्टर किंवा तज्ज्ञ वैद्यांचा सल्ला घेणे अनिवार्य आहे.",
+        ""
+    ])
+    with open(os.path.join(folder, "README.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    return all_grantha_md_files
+
+def build_root_readme(grantha_stats):
+    lines = [
+        "# रावण रचित संपूर्ण ग्रंथ संग्रह – लोकायुक्त आवृत्ती (मराठी प्रकल्प)",
+        "",
+        "**दशग्रीव रावणाच्या नावावर प्रसिद्ध असलेल्या सर्व १३ प्राचीन ग्रंथांचे सोप्या, तर्कशुद्ध आणि कृतिशील मराठीत संकलन**",
+        "",
+        "---",
+        "",
+        "## प्रकल्पाची वैशिष्ट्ये",
+        "- **लोकायुक्त मांडणी:** प्रत्येक श्लोकाचा मूळ संस्कृत पाठ, तीन-टप्प्यांचा विसंगतीविरहित शब्दकोश, सरळ भावार्थ आणि रावण-मंदोदरी संवाद.",
+        "- **शतकवार व अध्यायवार सुसूत्र रचना:** मोठ्या ग्रंथांसाठी स्वतंत्र शतक/पटल उप-फोल्डर्स.",
+        "- **स्वयंचलित महापुस्तक (Auto-PDF):** सर्व प्रकाशित भाग एकत्र जोडून तयार केलेले संपूर्ण मराठी PDF पुस्तक (`pdf/SAMPURNA_RAVANA_GRANTHA_SANGRAHA.pdf`).",
+        "",
+        "---",
+        "",
+        "## संपूर्ण १३ ग्रंथांची मुख्य अनुक्रमणिका (Master Index)",
+        ""
+    ]
+    for g, files in grantha_stats:
+        status = f"✅ {to_marathi_num(len(files))} भाग प्रकाशित" if files else "⏳ नियोजित"
+        lines.append(f"### [{g['title']}](./{g['folder']}/README.md) — *{status}*")
+        lines.append(f"- **विभाग:** {g['category']}")
+        lines.append(f"- **वर्णन:** {g['desc']}")
+        lines.append("")
+
+    lines.extend([
+        "---",
+        "## लेखन नियम व प्रकल्प दस्तऐवज",
+        "- **[लेखन व शैलीचे कठोर नियम (`AI_RULES_RAVANA.md`)](./AI_RULES_RAVANA.md)**",
+        "- **[एकत्रित महापुस्तक (Master Markdown)](./SAMPURNA_RAVANA_GRANTHA_SANGRAHA.md)**",
+        ""
+    ])
+    with open("README.md", "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+def render_pdf(md_text, output_pdf_path, book_title):
+    html_body = markdown.markdown(md_text, extensions=["tables", "fenced_code", "toc"])
     full_html = f"""<!DOCTYPE html>
 <html lang="mr">
 <head>
 <meta charset="utf-8">
-<style>{PDF_CSS}</style>
+<title>{book_title}</title>
+<style>
+  @page {{
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+    @bottom-center {{
+      content: "पान " counter(page) " / " counter(pages);
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 9pt;
+      color: #555;
+    }}
+    @top-right {{
+      content: "{book_title}";
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 8.5pt;
+      color: #777;
+    }}
+  }}
+  body {{
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 11pt;
+    line-height: 1.65;
+    color: #1a1a1a;
+  }}
+  .cover-page {{
+    text-align: center;
+    padding-top: 90mm;
+    page-break-after: always;
+  }}
+  .cover-title {{
+    font-size: 26pt;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 12pt;
+  }}
+  .cover-subtitle {{
+    font-size: 14pt;
+    color: #555;
+    margin-bottom: 24pt;
+  }}
+  h1 {{
+    font-size: 17pt;
+    color: #1b4f72;
+    border-bottom: 2px solid #1b4f72;
+    padding-bottom: 4pt;
+    page-break-before: always;
+    break-after: avoid;
+  }}
+  h2 {{
+    font-size: 13.5pt;
+    color: #283747;
+    margin-top: 14pt;
+    break-after: avoid;
+  }}
+  h3 {{
+    font-size: 11.5pt;
+    color: #1f618d;
+    break-after: avoid;
+  }}
+  blockquote {{
+    background: #f8f9f9;
+    border-left: 4px solid #2e86c1;
+    padding: 8pt 12pt;
+    margin: 10pt 0;
+    break-inside: avoid;
+  }}
+  table {{
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12pt 0;
+    font-size: 10pt;
+    break-inside: avoid;
+  }}
+  th, td {{
+    border: 1px solid #bdc3c7;
+    padding: 6pt 8pt;
+    text-align: left;
+  }}
+  th {{
+    background-color: #ebf5fb;
+    font-weight: bold;
+  }}
+  ul, ol {{
+    margin-top: 4pt;
+    margin-bottom: 10pt;
+  }}
+  li {{
+    margin-bottom: 4pt;
+  }}
+</style>
 </head>
 <body>
-{html_body}
-<div class="disclaimer-box">
-<strong>महत्त्वाची वैद्यकीय व शैक्षणिक सूचना (Disclaimer):</strong> या ग्रंथातील माहिती केवळ शैक्षणिक, ऐतिहासिक आणि प्राथमिक आरोग्य साक्षरतेसाठी आहे. कोणताही उपचार करण्यापूर्वी नोंदणीकृत डॉक्टर किंवा तज्ज्ञ वैद्यांचा सल्ला घेणे अनिवार्य आहे.<br>
-<em>This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.</em>
-</div>
+  <div class="cover-page">
+    <div class="cover-title">{book_title}</div>
+    <div class="cover-subtitle">लोकायुक्त आवृत्ती – सोप्या व तर्कशुद्ध मराठीत सखोल संकलन</div>
+    <p>सर्वांसाठी मोफत ज्ञान व आरोग्य साक्षरता प्रकल्प</p>
+  </div>
+  {html_body}
 </body>
-</html>
-"""
-    os.makedirs(os.path.dirname(output_pdf_path), exist_ok=True)
-    HTML(string=full_html, base_url=os.getcwd()).write_pdf(output_pdf_path)
-
-
-def build_grantha_readme(grantha: dict, chapters: list) -> str:
-    """प्रत्येक ग्रंथाच्या फोल्डरसाठी स्वयंचलित README.md तयार करते."""
-    folder = grantha["folder"]
-    pdf_book_rel = f"../pdf/{folder}/{folder}-sampurna-grantha.pdf"
-
-    lines = [
-        f"# {grantha['code']}: {grantha['title_mr']} ({grantha['title_en']}) 📜",
-        "",
-        f"**विभाग:** {grantha['category']}  ",
-        f"**उपलब्धता स्थिती:** {grantha['status']}  ",
-        f"**पूर्ण ग्रंथ PDF डाउनलोड:** [📥 {grantha['title_mr']} (संपूर्ण PDF पुस्तक)]({pdf_book_rel})  ",
-        "**मुख्य प्रकल्प:** [रावण रचित संपूर्ण ग्रंथ संग्रह – मुख्य अनुक्रमणिका](../README.md)",
-        "",
-        "---",
-        "",
-        "## ग्रंथ परिचय (Introduction)",
-        "",
-        f"{grantha['description']}",
-        "",
-        "हा ग्रंथ जनसामान्यांना सहज समजेल अशा **'लोकायुक्त' (सोप्या, प्रवाही आणि संवादरूप मराठी)** भाषेत तयार केला जात आहे.",
-        "",
-        "---",
-        "",
-        "## उपलब्ध प्रकरणे (Published Chapters & Auto-PDF)",
-        "",
-    ]
-
-    if not chapters:
-        lines.append("> *या ग्रंथाची प्रकरणे लवकरच जोडली जातील. (या फोल्डरमध्ये नवीन `.md` फाईल अपलोड करताच ही अनुक्रमणिका आणि PDF आपोआप अपडेट होईल.)*")
-    else:
-        lines.append("| क्र. | प्रकरणाचे नाव (Markdown) | PDF आवृत्ती |")
-        lines.append("| :--- | :--- | :--- |")
-        for idx, (fname, title, _) in enumerate(chapters, start=1):
-            pdf_name = os.path.splitext(fname)[0] + ".pdf"
-            pdf_link = f"../pdf/{folder}/{pdf_name}"
-            lines.append(f"| {idx:02d} | **[{title}](./{fname})** | [📄 PDF डाउनलोड]({pdf_link}) |")
-
-    lines.extend([
-        "",
-        "---",
-        "",
-        "## परवाना आणि वैद्यकीय सूचना (License & Disclaimer)",
-        "",
-        "* हा प्रकल्प **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** या मुक्त परवान्याअंतर्गत प्रकाशित आहे.",
-        "* यातील आयुर्वेदिक व औषधी माहिती केवळ शैक्षणिक आणि ऐतिहासिक ज्ञानप्रसारासाठी आहे. कोणताही उपचार करण्यापूर्वी नोंदणीकृत डॉक्टर किंवा तज्ज्ञ वैद्यांचा सल्ला घेणे अनिवार्य आहे.",
-        "",
-        "*This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.*",
-        "",
-    ])
-
-    return "\n".join(lines)
-
-
-def build_root_readme(grantha_summaries: list) -> str:
-    """मुख्य रिपॉझिटरीचा मास्टर README.md तयार करते."""
-    lines = [
-        "# रावण रचित संपूर्ण ग्रंथ संग्रह – मराठी प्रकल्प (Ravana Grantha Sangraha) 📜🌿",
-        "",
-        "**दशग्रीव रावण रचित १३ प्राचीन ग्रंथांचे जनसामान्यांना समजणारे ('लोकायुक्त') सोपे मराठी रूपांतर (Auto-Index & Auto-PDF)**",
-        "",
-        "---",
-        "",
-        "## प्रकल्पाविषयी (About the Project)",
-        "",
-        "या ओपन-सोर्स GitHub प्रकल्पामध्ये रावणाच्या नावावर प्रसिद्ध असलेल्या **सर्व १३ ग्रंथांसाठी स्वतंत्र फोल्डर्स** तयार केले आहेत. या रिपॉझिटरीमध्ये **GitHub Actions Auto-Builder** सक्रिय असल्याने, कोणत्याही फोल्डरमध्ये नवीन `.md` प्रकरण अपलोड करताच:",
-        "1. त्या ग्रंथाची व मुख्य प्रकल्पाची **अनुक्रमणिका (`README.md`) आपोआप अपडेट** होते.",
-        "2. प्रत्येक प्रकरणाची स्वतंत्र **मराठी PDF फाईल** आणि संपूर्ण ग्रंथाचे **एकत्रित PDF पुस्तक** आपोआप तयार होते.",
-        "",
-        "---",
-        "",
-        "## १३ ग्रंथांची मुख्य अनुक्रमणिका (Master Index)",
-        "",
-        "| क्र. | ग्रंथाचे नाव (मराठी व इंग्रजी) | उपलब्ध प्रकरणे | अनुक्रमणिका (Folder) | संपूर्ण ग्रंथ PDF |",
-        "| :--- | :--- | :---: | :--- | :--- |",
-    ]
-
-    for idx, item in enumerate(grantha_summaries, start=1):
-        g = item["meta"]
-        count = item["count"]
-        folder = g["folder"]
-        folder_link = f"[{folder}/README.md](./{folder}/README.md)"
-        pdf_link = f"[📥 PDF पुस्तक](./pdf/{folder}/{folder}-sampurna-grantha.pdf)"
-        lines.append(
-            f"| {idx:02d} | **{g['title_mr']}** ({g['title_en']}) | {count} | {folder_link} | {pdf_link} |"
-        )
-
-    lines.extend([
-        "",
-        "---",
-        "",
-        "## परवाना आणि वैद्यकीय सूचना (License & Disclaimer)",
-        "",
-        "हा संपूर्ण प्रकल्प **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** परवान्याअंतर्गत सर्वांसाठी विनामूल्य खुला आहे.",
-        "",
-        "*This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.*",
-        "",
-    ])
-
-    return "\n".join(lines)
-
+</html>"""
+    HTML(string=full_html).write_pdf(output_pdf_path)
 
 def main():
     os.makedirs("pdf", exist_ok=True)
-    grantha_summaries = []
+    grantha_stats = []
+    master_md_sections = [
+        "# रावण रचित संपूर्ण ग्रंथ संग्रह – लोकायुक्त आवृत्ती (संपूर्ण महासंकलन)",
+        "",
+        "---",
+        ""
+    ]
 
-    for grantha in GRANTHA_METADATA:
-        folder = grantha["folder"]
-        os.makedirs(folder, exist_ok=True)
+    for g in GRANTHAS:
+        files = build_grantha_readme(g)
+        grantha_stats.append((g, files))
 
-        chapters = scan_chapters(folder)
+        if files:
+            grantha_md_parts = []
+            for fpath in files:
+                with open(fpath, "r", encoding="utf-8") as f:
+                    grantha_md_parts.append(f.read().strip())
+            combined_grantha_md = "\n\n---\n\n".join(grantha_md_parts)
+            grantha_pdf = os.path.join("pdf", f"{g['folder']}.pdf")
+            render_pdf(combined_grantha_md, grantha_pdf, g["title"])
+            print(f"[OK] Generated {grantha_pdf}")
 
-        combined_md_parts = [
-            f"# {grantha['code']}: {grantha['title_mr']} ({grantha['title_en']})",
-            f"**विभाग:** {grantha['category']}",
-            f"**परिचय:** {grantha['description']}",
-            "\n---\n",
-        ]
+            if g["subfolders"]:
+                for sub in g["subfolders"]:
+                    sub_dir = os.path.join(g["folder"], sub)
+                    sub_files = get_sorted_md_files(sub_dir)
+                    if sub_files:
+                        sub_parts = []
+                        for sf in sub_files:
+                            with open(sf, "r", encoding="utf-8") as f:
+                                sub_parts.append(f.read().strip())
+                        sub_md = "\n\n---\n\n".join(sub_parts)
+                        sub_num = to_marathi_num(int(sub.split("-")[-1]))
+                        sub_pdf = os.path.join("pdf", f"{g['folder']}-{sub}.pdf")
+                        render_pdf(sub_md, sub_pdf, f"{g['title']} – {g['sub_label']} {sub_num}")
+                        print(f"[OK] Generated {sub_pdf}")
 
-        if not chapters:
-            combined_md_parts.append(
-                "## सूचना\nया ग्रंथाची प्रकरणे अद्याप अपलोड केलेली नाहीत. प्रकरणे जोडताच संपूर्ण ग्रंथ येथे आपोआप संकलित होईल."
-            )
-        else:
-            for idx, (fname, title, fpath) in enumerate(chapters):
-                with open(fpath, "r", encoding="utf-8") as cf:
-                    chapter_md = cf.read()
+            master_md_sections.append(combined_grantha_md)
+            master_md_sections.append("\n\n---\n\n")
 
-                single_pdf_name = os.path.splitext(fname)[0] + ".pdf"
-                single_pdf_path = os.path.join("pdf", folder, single_pdf_name)
-                render_markdown_to_pdf(chapter_md, single_pdf_path)
-                print(f"[PDF] तयार झाले: {single_pdf_path}")
+    build_root_readme(grantha_stats)
 
-                if idx > 0:
-                    combined_md_parts.append('<div class="chapter-break"></div>\n')
-                combined_md_parts.append(chapter_md)
-
-        book_pdf_path = os.path.join("pdf", folder, f"{folder}-sampurna-grantha.pdf")
-        render_markdown_to_pdf("\n\n".join(combined_md_parts), book_pdf_path)
-        print(f"[BOOK PDF] तयार झाले: {book_pdf_path}")
-
-        grantha_readme_path = os.path.join(folder, "README.md")
-        with open(grantha_readme_path, "w", encoding="utf-8") as rf:
-            rf.write(build_grantha_readme(grantha, chapters))
-        print(f"[README] अपडेट झाले: {grantha_readme_path}")
-
-        grantha_summaries.append({
-            "meta": grantha,
-            "count": len(chapters),
-        })
-
-    with open("README.md", "w", encoding="utf-8") as root_f:
-        root_f.write(build_root_readme(grantha_summaries))
-    print("[ROOT README] अपडेट झाले: README.md")
-
+    if len(master_md_sections) > 4:
+        master_md_text = "\n".join(master_md_sections)
+        with open("SAMPURNA_RAVANA_GRANTHA_SANGRAHA.md", "w", encoding="utf-8") as f:
+            f.write(master_md_text)
+        master_pdf_path = os.path.join("pdf", "SAMPURNA_RAVANA_GRANTHA_SANGRAHA.pdf")
+        render_pdf(master_md_text, master_pdf_path, "रावण रचित संपूर्ण ग्रंथ संग्रह – महाग्रंथ")
+        print(f"[OK] Generated Master Book: {master_pdf_path}")
 
 if __name__ == "__main__":
     main()
